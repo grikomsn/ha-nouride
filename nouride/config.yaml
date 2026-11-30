@@ -1,0 +1,72 @@
+name: Nouride
+version: "0.8.50"
+slug: nouride
+description: >-
+  Nouride, a few AI agents on your own box: chat with them on Telegram,
+  Discord, WhatsApp or the web dashboard, with optional Cloudflare Tunnel and
+  Tailscale Serve/Funnel built in.
+url: https://github.com/grikomsn/ha-nouride/tree/main/nouride
+# Signed multi-arch image published by .github/workflows/release.yaml; the
+# Supervisor pulls the tag matching `version`. See RELEASING.md.
+image: ghcr.io/grikomsn/ha-nouride
+arch:
+  - aarch64
+  - amd64
+startup: application
+boot: auto
+# The upstream entrypoint supervises the daemon itself, restarting it after a
+# restart from the dashboard or a crash; Docker's init (tini) reaps the
+# cloudflared and Tailscale helper processes.
+init: true
+# The daemon drains for up to 30 seconds, so a turn in flight can finish its
+# step and say so.
+timeout: 45
+webui: "http://[HOST]:[PORT:18254]/dashboard/"
+# Nouride keeps everything (config.toml, the database, the secret store and
+# its key, agent packs, memory and the agents' workspace) in /app/.nouride,
+# the upstream image's one state folder, so this app's private data folder is
+# mounted there instead of at /data. It survives updates and is included in
+# backups. SQLite must not be copied while it is being written to.
+map:
+  - type: data
+    path: /app/.nouride
+    read_only: false
+backup: cold
+backup_exclude:
+  - ".ha/tailscale/logs/*"
+ports:
+  18254/tcp: null
+  18256/tcp: null
+ports_description:
+  18254/tcp: >-
+    Plain HTTP dashboard and API. Enable it to open Nouride on your home
+    network, or for another proxy to reach it through the host.
+  18256/tcp: >-
+    Nougate LLM gateway, only for other tools that call it with a gateway key.
+    Leave disabled otherwise.
+# No `watchdog:` URL: /health answers 503 while the daemon starts and while a
+# model provider is down, and restarting fixes neither. The image's
+# HEALTHCHECK only asks that the daemon answers at all.
+options:
+  domain: ""
+  log_level: info
+  system_packages: true
+  reset_users: false
+  cloudflare_tunnel_token: ""
+  tailscale: false
+  tailscale_hostname: nouride
+  tailscale_funnel: false
+  env_vars: []
+schema:
+  domain: str?
+  log_level: list(debug|info|warn|error)
+  system_packages: bool
+  reset_users: bool
+  cloudflare_tunnel_token: password?
+  tailscale: bool
+  tailscale_auth_key: password?
+  tailscale_hostname: match(^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$)
+  tailscale_funnel: bool
+  env_vars:
+    - name: match(^[A-Za-z_][A-Za-z0-9_]*$)
+      value: str

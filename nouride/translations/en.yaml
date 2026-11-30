@@ -1,0 +1,55 @@
+configuration:
+  domain:
+    name: Domain
+    description: >-
+      Optional. The address you open Nouride at from outside, for example
+      nouride.example.com (Cloudflare) or nouride.tail1234.ts.net (Tailscale).
+      https:// is added for you. Webhook URLs and MCP sign-in redirects are
+      built from it.
+  log_level:
+    name: Log level
+    description: >-
+      How much Nouride writes to the Log tab. debug also shows the Tailscale
+      daemon's log.
+  system_packages:
+    name: Let agents install system packages
+    description: >-
+      Agents may ask to install Alpine packages, and you approve each one. What
+      they installed is installed again after every update. Off means only
+      what the image ships.
+  reset_users:
+    name: Reset dashboard accounts
+    description: >-
+      Lost the first-run password? Turn this on and restart: every dashboard
+      account is removed once, and the Log tab shows a new admin password.
+      Turn it off again afterwards.
+  cloudflare_tunnel_token:
+    name: Cloudflare Tunnel token
+    description: >-
+      Token of a remote-managed tunnel from the Cloudflare dashboard. Leave
+      empty to disable. Route your public hostname to http://localhost:18254.
+  tailscale:
+    name: Tailscale
+    description: Join your tailnet as a separate node and serve Nouride over HTTPS.
+  tailscale_auth_key:
+    name: Tailscale auth key
+    description: >-
+      Optional. Without it, the Log tab shows a login URL on first start.
+      Only needed until the node is logged in.
+  tailscale_hostname:
+    name: Tailscale hostname
+    description: Node name, giving https://<name>.<tailnet>.ts.net.
+  tailscale_funnel:
+    name: Tailscale Funnel
+    description: >-
+      Also expose Nouride to the public internet through Tailscale Funnel, for
+      webhooks and MCP sign-ins. Off means tailnet devices only (Serve).
+  env_vars:
+    name: Extra environment variables
+    description: >-
+      Any other Nouride setting or credential, such as INITIAL_ADMIN_USERNAME,
+      NOURIDE_ENCRYPTION_KEY or an API key your config.toml names. Applied
+      last.
+network:
+  18254/tcp: Plain HTTP dashboard. Enable it to open Nouride on your home network, or for another proxy.
+  18256/tcp: Nougate LLM gateway, for other tools with a gateway key. Leave disabled otherwise.
