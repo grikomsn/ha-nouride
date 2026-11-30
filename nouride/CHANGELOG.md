@@ -1,0 +1,16 @@
+# Changelog
+
+## 0.8.50
+
+- First release, based on the official Nouride image 0.8.50 (Community
+  edition, with the Nougate gateway off until chosen).
+- Everything Nouride keeps is in the app's data folder, mounted at
+  `/app/.nouride`, and is included in Home Assistant backups.
+- The app's options and Tailscale state stay readable by root only, out of
+  reach of the `bun` user that the daemon and the agents' commands run as.
+- `reset_users` gets you back in once if the first-run password is lost.
+- Built-in cloudflared 2026.11.2 (Cloudflare Tunnel, token mode).
+- Built-in Tailscale v1.104.7 (separate node, Serve or Funnel).
+- Options for the public address, log level and system packages, plus any
+  other Nouride setting through `env_vars`.
+- Base images pinned by digest.
