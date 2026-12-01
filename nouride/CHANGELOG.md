@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.53
+
+- Nouride 0.8.53. Release notes: [0.8.51](https://github.com/nouverse/nouride/releases/tag/v0.8.51), [0.8.52](https://github.com/nouverse/nouride/releases/tag/v0.8.52), [0.8.53](https://github.com/nouverse/nouride/releases/tag/v0.8.53).
+
 ## 0.8.50
 
 - First release, based on the official Nouride image 0.8.50 (Community
