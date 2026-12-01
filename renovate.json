@@ -7,18 +7,6 @@
   ],
   "schedule": ["before 6am on monday"],
   "labels": ["dependencies"],
-  "customManagers": [
-    {
-      "customType": "regex",
-      "description": "Keep the app version in lockstep with the Nouride image tag",
-      "managerFilePatterns": ["/^nouride/config\\.yaml$/"],
-      "matchStrings": ["version: \"(?<currentValue>\\d+\\.\\d+\\.\\d+)(?:\\.\\d+)?\""],
-      "depNameTemplate": "ghcr.io/nouverse/nouride",
-      "datasourceTemplate": "docker",
-      "versioningTemplate": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)$",
-      "autoReplaceStringTemplate": "version: \"{{{newValue}}}\""
-    }
-  ],
   "packageRules": [
     {
       "description": "GitHub Actions: one grouped PR, merged automatically once CI passes",
@@ -27,13 +15,9 @@
       "automerge": true
     },
     {
-      "description": "Nouride: Dockerfile tag + digest and config.yaml version in one PR. Plain x.y.z tags only, not the per-architecture ones.",
+      "description": "Nouride: kept current by the Sync Nouride workflow (.github/workflows/sync-nouride.yaml), which also writes the CHANGELOG and respects upgrade floors. See RELEASING.md.",
       "matchPackageNames": ["ghcr.io/nouverse/nouride"],
-      "groupName": "Nouride",
-      "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)$",
-      "prBodyNotes": [
-        "Before merging: add a `## <new version>` section to `nouride/CHANGELOG.md` (the version check fails until you do), and read the Nouride release notes for changes to the image's entrypoint, the data folder, the first-run password or environment variables. See RELEASING.md."
-      ]
+      "enabled": false
     },
     {
       "description": "Tailscale, cloudflared and jq: one grouped PR; needs a packaging revision",
