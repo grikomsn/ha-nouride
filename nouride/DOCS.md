@@ -214,6 +214,9 @@ it works, on top of Nouride's own 70 MB or so.
   download a new prebuilt image and can migrate the database, so let Home
   Assistant back the app up before updating. Release notes:
   <https://github.com/grikomsn/ha-nouride/releases>.
+- New Nouride releases usually reach this app within a few hours. To take
+  them without asking, turn on **Auto update** on the app's Info tab. Keep
+  backups turned on if you do.
 
 ## Moving from another Nouride
 

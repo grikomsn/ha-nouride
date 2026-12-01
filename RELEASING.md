@@ -53,21 +53,55 @@ checks that:
 To run it yourself: `docker build -t ha-nouride:dev nouride` and then
 `.github/scripts/smoke_test.sh ha-nouride:dev`.
 
-## Dependency updates (Renovate)
+## Nouride updates (Sync Nouride)
+
+The [Sync Nouride workflow](.github/workflows/sync-nouride.yaml) runs every
+two hours (or from the Actions tab) and keeps one pull request, `Nouride
+<version>`, on the `sync/nouride` branch. Its
+[script](.github/scripts/sync_nouride.py):
+
+1. Takes the newest Nouride release whose multi-arch image is on GHCR, as
+   long as the current version meets its **upgrade floor** (the
+   `# nouride-min-version:` line in the release's `CHECKSUMS`). A release
+   whose floor is above the current version waits until the floor's own
+   release has shipped here. Docker has no updater that steps an install
+   through a floor, so skipping that release would leave every Home Assistant
+   install on data the newer image refuses.
+2. Updates the Dockerfile `FROM` (tag and index digest), `version` in
+   `config.yaml`, the version in `README.md`, and adds a CHANGELOG section
+   linking each Nouride release it covers.
+3. Turns on auto-merge, so it merges once CI and the smoke test pass and the
+   Release workflow publishes it. It labels the PR **needs-review** and leaves
+   it for you instead when the floor went up, or the upstream image's
+   entrypoint, CMD, environment, user, working directory or ports changed,
+   or the commands in `scripts/docker-entrypoint.sh` changed. The PR says
+   which. Check those against `run.sh` and the Dockerfile (see below), then
+   merge.
+
+If a newer release comes out while the PR is open, the next run moves the
+same PR forward. Nouride ships often, so one PR may carry several releases;
+the Supervisor only cares that the version goes up.
+
+It needs the `NOURIDE_SYNC_TOKEN` secret: a fine-grained token for this
+repository with Contents and Pull requests set to read and write. A pull
+request or merge made with the workflow's own `GITHUB_TOKEN` would start
+neither CI nor the Release workflow. When the token expires, the workflow
+fails at checkout; create a new one and replace the secret. Auto-merge
+waits for the checks that the `main` ruleset requires (`lint`, `Version and
+changelog` and both `build` jobs).
+
+## Other dependency updates (Renovate)
 
 [Renovate](renovate.json) opens PRs on Monday mornings (UTC):
 
 | PR | What it changes | What you do |
 | --- | --- | --- |
 | **GitHub Actions** | Action versions and commit SHAs | Nothing. It merges itself when CI passes. |
-| **Nouride** | Dockerfile tag and digest, and `version` in `config.yaml` | Read the [release notes](https://github.com/nouverse/nouride/releases), add a `## <new version>` CHANGELOG section, then merge. |
 | **Tailscale, cloudflared and jq** | Dockerfile tag and digest | Bump `version` to the next revision (CI names it) and add a CHANGELOG section. |
 
-Nouride ships often, so its PR may carry several releases at once; the
-Supervisor only cares that the version goes up.
-
 The packaging leans on a few things in Nouride's image that a release could
-change, so look for them in its release notes (and in
+change. The sync PR checks most of them; for a **needs-review** PR, look for
+them in its release notes (and in
 `scripts/docker-entrypoint.sh` and the `Dockerfile` upstream):
 
 - **The entrypoint's root half.** Upstream's `docker-entrypoint.sh` creates
