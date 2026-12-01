@@ -23,7 +23,7 @@ Install app → ⋮ → Repositories**, then install **Nouride**.
 
 | App | Description |
 | --- | --- |
-| [Nouride](nouride/) | Nouride 0.8.50 with built-in cloudflared and Tailscale. [Docs](nouride/DOCS.md) |
+| [Nouride](nouride/) | Nouride 0.8.53 with built-in cloudflared and Tailscale. [Docs](nouride/DOCS.md) |
 
 ## How it fits together
 
