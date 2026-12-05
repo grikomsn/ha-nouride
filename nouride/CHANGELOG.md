@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.59
+
+- Nouride 0.8.59. Release notes: [0.8.59](https://github.com/nouverse/nouride/releases/tag/v0.8.59).
+
 ## 0.8.58
 
 - Nouride 0.8.58. Release notes: [0.8.58](https://github.com/nouverse/nouride/releases/tag/v0.8.58).
