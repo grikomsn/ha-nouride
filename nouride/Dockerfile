@@ -8,7 +8,7 @@ FROM ghcr.io/jqlang/jq:1.8.2@sha256:b9c68867e5766576263a222e91db3de422d802069c7a
 
 # Official Nouride image (Community edition, multi-arch: amd64, arm64), on
 # Alpine with Bun. It starts as root and drops to the `bun` user (uid 1000).
-FROM ghcr.io/nouverse/nouride:0.8.59@sha256:8372a706f3f35c20ab2ecafa9a05527e0b6913d5c1f7bd44715275d9cb29990f
+FROM ghcr.io/nouverse/nouride:0.8.61@sha256:3e293cf93161dc6eae418a56ebd81c32a10caa8a54257fc178a0363ccfa10ae5
 
 COPY --from=tailscale /usr/local/bin/tailscale /usr/local/bin/tailscaled /usr/local/bin/
 COPY --from=cloudflared /usr/local/bin/cloudflared /usr/local/bin/
